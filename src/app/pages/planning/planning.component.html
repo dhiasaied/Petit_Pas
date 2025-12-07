@@ -1,0 +1,264 @@
+<div class="planning-container">
+  <header class="section-header">
+    <div class="header-icon">
+      <i class="fas fa-calendar-alt"></i>
+    </div>
+    <h1>Générateur d'emploi du temps (IA)</h1>
+    <p class="header-subtitle">Créez un planning TEACCH structuré selon le profil de votre enfant</p>
+  </header>
+
+  <div class="container">
+    <section class="section form-section">
+      <div class="section-card">
+        <div class="card-header">
+          <i class="fas fa-user-circle"></i>
+          <h2>Profil de l'enfant</h2>
+        </div>
+        <form #planningForm="ngForm" (submit)="$event.preventDefault(); generate(planningForm)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>
+                <i class="fas fa-birthday-cake"></i>
+                <span>Âge</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="number" 
+                  [(ngModel)]="profile.age" 
+                  name="age" 
+                  min="2" 
+                  max="18" 
+                  required
+                  placeholder="Ex: 6"
+                  (blur)="validateAge()"
+                  (input)="ageTouched && validateAge()"
+                  [class.ng-invalid]="ageTouched && ageError"
+                  [class.ng-valid]="ageTouched && !ageError && profile.age"
+                  #ageInput="ngModel" />
+                <div class="validation-status-icon" *ngIf="ageTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!ageError && profile.age"></i>
+                  <i class="fas fa-times-circle error" *ngIf="ageError"></i>
+                </div>
+              </div>
+              <div class="validation-message error" *ngIf="ageTouched && ageError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ ageError }}</span>
+              </div>
+              <span class="field-hint" *ngIf="!ageTouched">Entre 2 et 18 ans</span>
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <i class="fas fa-running"></i>
+                <span>Hyperactivité</span>
+              </label>
+              <select [(ngModel)]="profile.hyperactivity" name="hyper" required>
+                <option value="">Sélectionnez un niveau</option>
+                <option value="faible">Faible</option>
+                <option value="moyenne">Moyenne</option>
+                <option value="élevée">Élevée</option>
+              </select>
+            </div>
+            
+            <div class="form-group full">
+              <fieldset class="checkboxes" [class.ng-invalid]="difficultiesTouched && difficultiesError">
+                <legend>
+                  <i class="fas fa-exclamation-triangle"></i>
+                  <span>Difficultés</span>
+                </legend>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input 
+                      type="checkbox" 
+                      [(ngModel)]="profile.difficulties.langage" 
+                      name="diff_lang"
+                      (change)="validateDifficulties()" />
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">
+                      <i class="fas fa-comments"></i>
+                      Langage
+                    </span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input 
+                      type="checkbox" 
+                      [(ngModel)]="profile.difficulties.concentration" 
+                      name="diff_conc"
+                      (change)="validateDifficulties()" />
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">
+                      <i class="fas fa-brain"></i>
+                      Concentration
+                    </span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input 
+                      type="checkbox" 
+                      [(ngModel)]="profile.difficulties.anxiete" 
+                      name="diff_anx"
+                      (change)="validateDifficulties()" />
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">
+                      <i class="fas fa-heart"></i>
+                      Anxiété
+                    </span>
+                  </label>
+                </div>
+                <div class="validation-message error" *ngIf="difficultiesTouched && difficultiesError">
+                  <i class="fas fa-exclamation-circle validation-icon"></i>
+                  <span>{{ difficultiesError }}</span>
+                </div>
+              </fieldset>
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <i class="fas fa-sun"></i>
+                <span>Heure de réveil</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="time" 
+                  [(ngModel)]="profile.wakeTime" 
+                  name="wake"
+                  required
+                  (blur)="validateWakeTime()"
+                  (input)="wakeTimeTouched && validateWakeTime()"
+                  [class.ng-invalid]="wakeTimeTouched && (wakeTimeError || timeOrderError)"
+                  [class.ng-valid]="wakeTimeTouched && !wakeTimeError && !timeOrderError && profile.wakeTime"
+                  #wakeInput="ngModel" />
+                <div class="validation-status-icon" *ngIf="wakeTimeTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!wakeTimeError && !timeOrderError && profile.wakeTime"></i>
+                  <i class="fas fa-times-circle error" *ngIf="wakeTimeError || timeOrderError"></i>
+                </div>
+              </div>
+              <div class="validation-message error" *ngIf="wakeTimeTouched && wakeTimeError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ wakeTimeError }}</span>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>
+                <i class="fas fa-moon"></i>
+                <span>Heure de coucher</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="time" 
+                  [(ngModel)]="profile.sleepTime" 
+                  name="sleep"
+                  required
+                  (blur)="validateSleepTime()"
+                  (input)="sleepTimeTouched && validateSleepTime()"
+                  [class.ng-invalid]="sleepTimeTouched && (sleepTimeError || timeOrderError)"
+                  [class.ng-valid]="sleepTimeTouched && !sleepTimeError && !timeOrderError && profile.sleepTime"
+                  #sleepInput="ngModel" />
+                <div class="validation-status-icon" *ngIf="sleepTimeTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!sleepTimeError && !timeOrderError && profile.sleepTime"></i>
+                  <i class="fas fa-times-circle error" *ngIf="sleepTimeError || timeOrderError"></i>
+                </div>
+              </div>
+              <div class="validation-message error" *ngIf="sleepTimeTouched && sleepTimeError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ sleepTimeError }}</span>
+              </div>
+              <div class="validation-message error" *ngIf="timeOrderError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ timeOrderError }}</span>
+              </div>
+            </div>
+            
+            <div class="form-group full">
+              <label>
+                <i class="fas fa-heart"></i>
+                <span>Préférences familiales</span>
+                <span class="label-optional">(optionnel)</span>
+              </label>
+              <textarea 
+                [(ngModel)]="profile.familyPreferences" 
+                name="prefs" 
+                rows="3" 
+                maxlength="500"
+                placeholder="Ex: repas à 12h, sortie à 17h, pas d'écran avant le dîner"
+                (blur)="validateFamilyPreferences()"
+                (input)="familyPreferencesTouched && validateFamilyPreferences()"
+                [class.ng-invalid]="familyPreferencesTouched && familyPreferencesError"
+                [class.ng-valid]="familyPreferencesTouched && !familyPreferencesError && profile.familyPreferences"
+                #prefsInput="ngModel"></textarea>
+              <div class="validation-message error" *ngIf="familyPreferencesTouched && familyPreferencesError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ familyPreferencesError }}</span>
+              </div>
+              <div class="validation-message success" *ngIf="familyPreferencesTouched && !familyPreferencesError && profile.familyPreferences">
+                <i class="fas fa-check-circle validation-icon"></i>
+                <span>Préférences enregistrées</span>
+              </div>
+              <span class="field-hint" *ngIf="profile.familyPreferences">
+                {{ profile.familyPreferences.length }}/500 caractères
+              </span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+              [disabled]="!isFormValid(planningForm)">
+              <i class="fas fa-magic"></i>
+              <span>Générer le planning</span>
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="print()" [disabled]="!generated">
+              <i class="fas fa-print"></i>
+              <span>Imprimer</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section schedule-section" *ngIf="generated">
+      <div class="section-header-inline">
+        <h2>
+          <i class="fas fa-list-check"></i>
+          Planning généré
+        </h2>
+        <p class="schedule-info">Votre emploi du temps personnalisé est prêt</p>
+      </div>
+      <div class="schedule">
+        <div class="schedule-timeline">
+          <div class="slot" *ngFor="let b of schedule; let i = index">
+            <div class="slot-connector" *ngIf="i < schedule.length - 1"></div>
+            <div class="slot-time">
+              <div class="time-badge">{{ b.time }}</div>
+            </div>
+            <div class="slot-content">
+              <div class="slot-card">
+                <div class="slot-header">
+                  <div class="slot-icon-wrapper">
+                    <i *ngIf="b.icon" class="{{ b.icon }}"></i>
+                  </div>
+                  <div class="slot-title-wrapper">
+                    <h3 class="slot-title">{{ b.activity }}</h3>
+                    <span class="chip" [class.chip-routine]="b.category==='routine'"
+                                     [class.chip-apprentissage]="b.category==='apprentissage'"
+                                     [class.chip-sensoriel]="b.category==='sensoriel'"
+                                     [class.chip-communication]="b.category==='communication'"
+                                     [class.chip-calme]="b.category==='calme'"
+                                     [class.chip-repas]="b.category==='repas'"
+                                     [class.chip-jeu]="b.category==='jeu'"
+                                     [class.chip-soin]="b.category==='soin'">
+                      {{ b.category }}
+                    </span>
+                  </div>
+                </div>
+                <p class="slot-description">{{ b.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+

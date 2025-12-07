@@ -1,0 +1,278 @@
+<div class="parents-container">
+    <header class="section-header">
+        <h1>Espace Parents</h1>
+        <p>Soutien, conseils et ressources pour vous accompagner au quotidien.</p>
+    </header>
+
+    <div class="container">
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" (click)="activeTab = 'info'" [class.active]="activeTab === 'info'">Comprendre
+                l'Autisme</button>
+            <button class="tab-btn" (click)="activeTab = 'guide'" [class.active]="activeTab === 'guide'">Guide
+                Quotidien</button>
+            <button class="tab-btn" (click)="activeTab = 'resources'"
+                [class.active]="activeTab === 'resources'">Ressources & FAQ</button>
+        </div>
+
+        <!-- Tab Content: Information -->
+        <div class="tab-content" *ngIf="activeTab === 'info'">
+            <section class="info-section">
+                <h2>Qu'est-ce que l'autisme ?</h2>
+                <p>Le trouble du spectre de l'autisme (TSA) est un trouble neurodéveloppemental qui affecte la
+                    communication, les interactions sociales et le comportement. Il se manifeste différemment chez
+                    chaque enfant.</p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Causes</h3>
+                        <p>Les causes exactes sont encore étudiées, mais une combinaison de facteurs génétiques et
+                            environnementaux joue un rôle.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Signes Précoces</h3>
+                        <ul>
+                            <li>Absence de contact visuel</li>
+                            <li>Retard de langage</li>
+                            <li>Mouvements répétitifs</li>
+                            <li>Difficultés dans les interactions sociales</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Diagnostic</h3>
+                        <p>Le diagnostic est posé par une équipe pluridisciplinaire (pédopsychiatre, psychologue,
+                            orthophoniste) à travers des observations et des tests standardisés.</p>
+                    </div>
+                </div>
+
+                <h3>Conseils Pratiques</h3>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <h4>Gestion de l'anxiété</h4>
+                        <p>Créez un environnement calme et prévisible. Utilisez des supports visuels pour expliquer les
+                            changements.</p>
+                    </div>
+                    <div class="tip-item">
+                        <h4>Communication</h4>
+                        <p>Utilisez des phrases courtes et simples. Appuyez-vous sur des pictogrammes (PECS) si
+                            nécessaire.</p>
+                    </div>
+                    <div class="tip-item">
+                        <h4>Routine et Structure</h4>
+                        <p>Établissez des routines quotidiennes claires et prévisibles. Utilisez des tableaux visuels pour aider votre enfant à comprendre la séquence des activités de la journée.</p>
+                    </div>
+                    <div class="tip-item">
+                        <h4>Renforcement Positif</h4>
+                        <p>Célébrez les petites victoires et les progrès, même minimes. Le renforcement positif encourage les comportements souhaités et renforce la confiance en soi de votre enfant.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab Content: Guide -->
+        <div class="tab-content" *ngIf="activeTab === 'guide'">
+            <section class="guide-section">
+                <h2>Guide Quotidien</h2>
+                <div class="schedule-maker">
+                    <h3>Emploi du temps type</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="time">08:00</span>
+                            <div class="content">
+                                <h4>Réveil et Petit-déjeuner</h4>
+                                <p>Utiliser un tableau de routine visuel. Créer un environnement calme et prévisible pour le réveil.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">09:00</span>
+                            <div class="content">
+                                <h4>Activités Éducatives</h4>
+                                <p>Jeux de concentration et exercices de langage. Utiliser des supports visuels et des pictogrammes.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">10:30</span>
+                            <div class="content">
+                                <h4>Pause Sensorielle</h4>
+                                <p>Activités sensorielles adaptées : pâte à modeler, jeux d'eau, ou parcours moteur.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">12:00</span>
+                            <div class="content">
+                                <h4>Déjeuner</h4>
+                                <p>Repas structuré avec des choix limités. Respecter les préférences alimentaires tout en encourageant la découverte.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">13:00</span>
+                            <div class="content">
+                                <h4>Activités Libres</h4>
+                                <p>Temps de jeu libre supervisé. Permettre à l'enfant de choisir ses activités préférées.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">14:00</span>
+                            <div class="content">
+                                <h4>Temps Calme / Sieste</h4>
+                                <p>Réduire les stimuli sensoriels. Créer un espace calme avec lumière tamisée et musique douce si nécessaire.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">15:30</span>
+                            <div class="content">
+                                <h4>Goûter</h4>
+                                <p>Collation saine et structurée. Moment de socialisation si possible avec d'autres membres de la famille.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">16:00</span>
+                            <div class="content">
+                                <h4>Activités Extérieures</h4>
+                                <p>Sortie au parc, promenade, ou activités physiques adaptées selon les préférences de l'enfant.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">17:30</span>
+                            <div class="content">
+                                <h4>Retour au Calme</h4>
+                                <p>Transition vers le soir. Activités calmes : lecture, puzzles, ou écoute de musique apaisante.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">18:30</span>
+                            <div class="content">
+                                <h4>Dîner</h4>
+                                <p>Repas du soir en famille si possible. Maintenir une routine stable et prévisible.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">19:30</span>
+                            <div class="content">
+                                <h4>Activités Familiales</h4>
+                                <p>Temps partagé avec la famille : jeux de société adaptés, regarder un dessin animé, ou activités créatives.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">20:30</span>
+                            <div class="content">
+                                <h4>Routine du Coucher</h4>
+                                <p>Bain, pyjama, brossage des dents. Utiliser un tableau de routine visuel pour chaque étape.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">21:00</span>
+                            <div class="content">
+                                <h4>Histoire ou Musique</h4>
+                                <p>Lecture d'une histoire ou écoute de musique calme pour favoriser la détente avant le sommeil.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">21:30</span>
+                            <div class="content">
+                                <h4>Coucher</h4>
+                                <p>Mise au lit avec rituel de sécurité (doudou, veilleuse si nécessaire). Maintenir un environnement calme et sombre.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="time">00:00</span>
+                            <div class="content">
+                                <h4>Nuit</h4>
+                                <p>Période de repos. Si l'enfant se réveille, utiliser des techniques de retour au calme sans stimulations excessives.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Activités à la maison</h3>
+                <div class="activities-grid">
+                    <div class="activity-card">
+                        <h4>Cuisine Sensorielle</h4>
+                        <p>Préparer un gâteau simple pour explorer les textures et les odeurs.</p>
+                    </div>
+                    <div class="activity-card">
+                        <h4>Parcours de Motricité</h4>
+                        <p>Créer un parcours avec des coussins et des chaises.</p>
+                    </div>
+                    <div class="activity-card">
+                        <h4>Jeux de Tri et Classification</h4>
+                        <p>Trier des objets par couleur, forme ou taille pour développer les compétences cognitives et la concentration.</p>
+                    </div>
+                    <div class="activity-card">
+                        <h4>Histoires Interactives avec Pictogrammes</h4>
+                        <p>Créer des histoires personnalisées en utilisant des pictogrammes pour améliorer la compréhension et l'expression.</p>
+                    </div>
+                    <div class="activity-card">
+                        <h4>Jeux de Construction et Assemblage</h4>
+                        <p>Utiliser des blocs, puzzles ou Lego pour développer la motricité fine, la planification et la résolution de problèmes.</p>
+                    </div>
+                    <div class="activity-card">
+                        <h4>Relaxation et Yoga Adapté</h4>
+                        <p>Pratiquer des exercices de respiration et des postures de yoga simples pour favoriser la détente et la régulation émotionnelle.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab Content: Resources -->
+        <div class="tab-content" *ngIf="activeTab === 'resources'">
+            <section class="resources-section">
+                <h2>Téléchargements</h2>
+                <div class="downloads-list">
+                    <div class="download-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-info">
+                            <h4>Guide des pictogrammes</h4>
+                            <p>PDF - 3.1 MB</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn btn-primary" (click)="viewFile('Guide des pictogrammes.pdf')">Voir</button>
+                            <button class="btn btn-secondary" (click)="downloadFile('Guide des pictogrammes.pdf')">Télécharger</button>
+                        </div>
+                    </div>
+                    <div class="download-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-info">
+                            <h4>Livret de suivi quotidien</h4>
+                            <p>PDF - 2.4 MB</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="btn btn-primary" (click)="viewFile('Livret de suivi quotidien.pdf')">Voir</button>
+                            <button class="btn btn-secondary" (click)="downloadFile('Livret de suivi quotidien.pdf')">Télécharger</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>FAQ</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>Comment gérer les crises de colère ?</summary>
+                        <p>Identifiez les déclencheurs, restez calme, assurez la sécurité de l'enfant et proposez un
+                            espace de retour au calme.</p>
+                    </details>
+                    <details>
+                        <summary>Mon enfant ne parle pas encore, que faire ?</summary>
+                        <p>Consultez un orthophoniste. En attendant, utilisez des gestes, des images et encouragez toute
+                            forme de communication non-verbale.</p>
+                    </details>
+                    <details>
+                        <summary>Comment aider mon enfant à mieux dormir ?</summary>
+                        <p>Établissez une routine de coucher régulière, créez un environnement calme et sombre, évitez les écrans avant le coucher et utilisez des techniques de relaxation adaptées à votre enfant.</p>
+                    </details>
+                    <details>
+                        <summary>Quels sont les signes d'une surcharge sensorielle ?</summary>
+                        <p>Les signes incluent l'agitation, les pleurs, le repli sur soi, les gestes répétitifs accrus, ou le refus de certains environnements. Créez un espace calme et réduisez les stimuli sensoriels lorsque vous observez ces signes.</p>
+                    </details>
+                    <details>
+                        <summary>Comment encourager l'autonomie de mon enfant ?</summary>
+                        <p>Décomposez les tâches en étapes simples, utilisez des supports visuels (pictogrammes, tableaux de routine), offrez des choix limités et célébrez chaque progrès, même petit, pour renforcer la confiance en soi.</p>
+                    </details>
+                    <details>
+                        <summary>Mon enfant a des difficultés alimentaires, comment réagir ?</summary>
+                        <p>Respectez les préférences sensorielles de votre enfant, introduisez progressivement de nouveaux aliments, créez un environnement calme pendant les repas et consultez un professionnel (ergothérapeute ou nutritionniste) si les difficultés persistent.</p>
+                    </details>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

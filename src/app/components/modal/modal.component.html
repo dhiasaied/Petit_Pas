@@ -1,0 +1,61 @@
+<div class="modal-overlay" *ngIf="modalData as data" (click)="close()" role="presentation">
+  <div
+    class="modal-container"
+    #modalContainer
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="data.title ? 'modal-title' : null"
+    [attr.aria-describedby]="'modal-desc'"
+    tabindex="-1">
+
+    <button class="modal-close" (click)="close()" aria-label="Fermer la fenêtre">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+
+    <div class="modal-header">
+      <div class="modal-icon" [style.color]="getIconColor()" aria-hidden="true">
+        <i class="fas" [ngClass]="getIconClass()"></i>
+      </div>
+      <h2 *ngIf="data.title" id="modal-title">{{ data.title }}</h2>
+    </div>
+
+    <div class="modal-illustration" *ngIf="data.illustration as ill">
+      <!-- If illustration is an inline SVG string it will render, otherwise use img -->
+      <img *ngIf="ill && !ill.trim().startsWith('<')" [src]="ill" [alt]="data.illustrationAlt || data.title || 'Illustration'" />
+      <div *ngIf="ill && ill.trim().startsWith('<')" class="svg-wrap" [innerHTML]="ill" [attr.aria-hidden]="data.illustrationAlt ? 'false' : 'true'"></div>
+    </div>
+
+    <div class="modal-body">
+      <!-- Prefer simplified message for children; allow expanding to see full message -->
+      <p id="modal-desc" class="simple-message" *ngIf="data.simpleMessage && !showDetails" [innerHTML]="data.simpleMessage"></p>
+
+      <p class="full-message" *ngIf="!data.simpleMessage || showDetails" [innerHTML]="data.message"></p>
+
+      <div class="detail-toggle" *ngIf="data.simpleMessage">
+        <button class="btn btn-secondary small" (click)="showDetails = !showDetails" [attr.aria-expanded]="showDetails">
+          {{ showDetails ? 'Voir la version simple' : 'Plus simple' }}
+        </button>
+        <button *ngIf="data.soundUrl" class="btn btn-secondary small" (click)="replaySound()">
+          Réécouter le son
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button 
+        *ngIf="data.type === 'confirm'"
+        class="btn btn-secondary" 
+        (click)="close()">
+        {{ data.cancelText || 'Annuler' }}
+      </button>
+      <button 
+        class="btn btn-primary" 
+        [class.btn-danger]="data.type === 'error'"
+        (click)="data.type === 'confirm' ? confirm() : close()">
+        {{ data.type === 'confirm' ? (data.confirmText || 'Confirmer') : 'OK' }}
+      </button>
+    </div>
+  </div>
+</div>
+

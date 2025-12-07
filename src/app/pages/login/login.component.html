@@ -1,0 +1,110 @@
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>Connexion</h1>
+            <p>Bienvenue sur Petit Pas</p>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="role-selector">
+            <div class="role-card" [class.active]="selectedRole === 'parents'" (click)="selectRole('parents')">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <span>Parents</span>
+            </div>
+            <div class="role-card" [class.active]="selectedRole === 'enfants'" (click)="selectRole('enfants')">
+                <div class="icon"><i class="fas fa-child"></i></div>
+                <span>Enfants</span>
+            </div>
+            <div class="role-card" [class.active]="selectedRole === 'avs'" (click)="selectRole('avs')">
+                <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <span>AVS/Pro</span>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <form #loginForm="ngForm" (submit)="login(loginForm); $event.preventDefault()">
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email / Identifiant</span>
+                </label>
+                <div class="input-wrapper">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        [(ngModel)]="email"
+                        placeholder="Entrez votre email" 
+                        required
+                        email
+                        (blur)="validateEmail()"
+                        (input)="emailTouched && validateEmail()"
+                        [class.ng-invalid]="emailTouched && emailError"
+                        [class.ng-valid]="emailTouched && !emailError && email"
+                        #emailInput="ngModel">
+                    <div class="validation-status-icon" *ngIf="emailTouched">
+                        <i class="fas fa-check-circle success" *ngIf="!emailError && email"></i>
+                        <i class="fas fa-times-circle error" *ngIf="emailError"></i>
+                    </div>
+                </div>
+                <div class="validation-message error" *ngIf="emailTouched && emailError">
+                    <i class="fas fa-exclamation-circle validation-icon"></i>
+                    <span>{{ emailError }}</span>
+                </div>
+                <span class="field-hint" *ngIf="!emailTouched">Ex: exemple&#64;email.com</span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i>
+                    <span>Mot de passe</span>
+                </label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"
+                        [(ngModel)]="password"
+                        placeholder="Entrez votre mot de passe" 
+                        required
+                        minlength="8"
+                        (blur)="validatePassword()"
+                        (input)="passwordTouched && validatePassword()"
+                        [class.ng-invalid]="passwordTouched && passwordError"
+                        [class.ng-valid]="passwordTouched && !passwordError && password"
+                        #passwordInput="ngModel">
+                    <div class="validation-status-icon" *ngIf="passwordTouched">
+                        <i class="fas fa-check-circle success" *ngIf="!passwordError && password"></i>
+                        <i class="fas fa-times-circle error" *ngIf="passwordError"></i>
+                    </div>
+                </div>
+                <div class="validation-message error" *ngIf="passwordTouched && passwordError">
+                    <i class="fas fa-exclamation-circle validation-icon"></i>
+                    <span>{{ passwordError }}</span>
+                </div>
+                <div class="password-strength" *ngIf="password && passwordStrength">
+                    <div class="strength-bar">
+                        <div class="strength-fill" [class]="passwordStrength.strength"></div>
+                    </div>
+                    <span class="strength-text" [class]="passwordStrength.strength">
+                        {{ passwordStrength.message }}
+                    </span>
+                </div>
+                <span class="field-hint" *ngIf="!passwordTouched">Minimum 8 caractères, avec majuscule, minuscule et chiffre</span>
+            </div>
+
+            <button 
+                type="submit" 
+                class="btn btn-primary btn-block"
+                [disabled]="!loginForm.valid || !isFormValid()">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Se Connecter</span>
+            </button>
+
+            <div class="form-footer">
+                <a href="#" (click)="forgotPassword(); $event.preventDefault()">Mot de passe oublié ?</a>
+                <p>Pas encore de compte ? <a href="#" (click)="signUp(); $event.preventDefault()">S'inscrire</a></p>
+            </div>
+        </form>
+    </div>
+</div>

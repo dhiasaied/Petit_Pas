@@ -1,0 +1,110 @@
+<div class="resources-container">
+    <header class="section-header">
+        <h1>Ressources Supplémentaires</h1>
+        <p>Articles, recherches et outils pour aller plus loin.</p>
+    </header>
+
+    <div class="container">
+        <!-- Research Articles -->
+        <section class="section">
+            <h2>Articles de Recherche Récents</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="date">Oct 2023</div>
+                    <h3>L'impact de la musique sur le développement du langage</h3>
+                    <p>Une étude récente montre que l'éveil musical favorise l'acquisition du vocabulaire chez les
+                        enfants autistes.</p>
+                    <a href="#" class="read-more" (click)="readArticle('L\'impact de la musique sur le développement du langage'); $event.preventDefault()">Lire l'article &rarr;</a>
+                </div>
+                <div class="article-card">
+                    <div class="date">Sep 2023</div>
+                    <h3>Nouvelles approches pour l'inclusion scolaire</h3>
+                    <p>Analyse des méthodes pédagogiques innovantes pour faciliter l'intégration en milieu scolaire
+                        ordinaire.</p>
+                    <a href="#" class="read-more" (click)="readArticle('Nouvelles approches pour l\'inclusion scolaire'); $event.preventDefault()">Lire l'article &rarr;</a>
+                </div>
+                <div class="article-card">
+                    <div class="date">Août 2023</div>
+                    <h3>Sommeil et Autisme : Comprendre et Agir</h3>
+                    <p>Conseils basés sur les dernières recherches pour améliorer la qualité du sommeil des enfants.</p>
+                    <a href="#" class="read-more" (click)="readArticle('Sommeil et Autisme : Comprendre et Agir'); $event.preventDefault()">Lire l'article &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Institutions Links -->
+        <section class="section">
+            <h2>Institutions & Associations</h2>
+            <div class="links-list">
+                <a href="#" class="link-item" (click)="openInstitution('CRA'); $event.preventDefault()">
+                    <span class="icon"><i class="fas fa-hospital"></i></span>
+                    <div class="info">
+                        <h3>Centre Ressources Autisme (CRA)</h3>
+                        <p>Information, conseil et orientation.</p>
+                    </div>
+                </a>
+                <a href="#" class="link-item" (click)="openInstitution('Autisme France'); $event.preventDefault()">
+                    <span class="icon"><i class="fas fa-handshake"></i></span>
+                    <div class="info">
+                        <h3>Autisme France</h3>
+                        <p>Association de parents et de professionnels.</p>
+                    </div>
+                </a>
+                <a href="#" class="link-item" (click)="openInstitution('Éducation Nationale'); $event.preventDefault()">
+                    <span class="icon"><i class="fas fa-graduation-cap"></i></span>
+                    <div class="info">
+                        <h3>Éducation Nationale - École Inclusive</h3>
+                        <p>Ressources pour la scolarisation.</p>
+                    </div>
+                </a>
+                <a href="#" class="link-item" (click)="openInstitution('Sésame Autisme'); $event.preventDefault()">
+                    <span class="icon"><i class="fas fa-users"></i></span>
+                    <div class="info">
+                        <h3>Sésame Autisme</h3>
+                        <p>Association nationale pour l'accompagnement des personnes autistes.</p>
+                    </div>
+                </a>
+                <a href="#" class="link-item" (click)="openInstitution('Autisme Info Service'); $event.preventDefault()">
+                    <span class="icon"><i class="fas fa-phone-alt"></i></span>
+                    <div class="info">
+                        <h3>Autisme Info Service</h3>
+                        <p>Service d'information et d'écoute pour les personnes autistes et leurs proches.</p>
+                    </div>
+                </a>
+                <a href="#" class="link-item" (click)="openInstitution('INSHEA'); $event.preventDefault()">
+                    <span class="icon"><i class="fas fa-book"></i></span>
+                    <div class="info">
+                        <h3>INSHEA</h3>
+                        <p>Institut national supérieur de formation et de recherche pour l'éducation des jeunes handicapés.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Digital Wellbeing Tools -->
+        <section class="section">
+            <h2>Bien-être Numérique</h2>
+            <div class="tools-box">
+                <h3>Réduire l'exposition aux écrans</h3>
+                <p>Découvrez des outils et astuces pour un usage équilibré du numérique.</p>
+                <div class="tips-grid">
+                    <div class="tip">
+                        <span class="icon"><i class="fas fa-clock"></i></span>
+                        <h4>Minuteur Visuel</h4>
+                        <p>Utilisez un Time Timer pour matérialiser le temps d'écran.</p>
+                    </div>
+                    <div class="tip">
+                        <span class="icon"><i class="fas fa-tree"></i></span>
+                        <h4>Zones Sans Écran</h4>
+                        <p>Définissez des espaces (chambre, table) où les écrans sont interdits.</p>
+                    </div>
+                    <div class="tip">
+                        <span class="icon"><i class="fas fa-palette"></i></span>
+                        <h4>Alternatives Créatives</h4>
+                        <p>Proposez des activités manuelles attrayantes en remplacement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,275 @@
+<div class="suivi-container">
+  <header class="section-header">
+    <div class="header-icon">
+      <i class="fas fa-chart-line"></i>
+    </div>
+    <h1>Suivi IA des progrès</h1>
+    <p class="header-subtitle">Analyse intelligente, détection des points faibles et recommandations personnalisées</p>
+  </header>
+
+  <div class="container">
+    <section class="section form-section">
+      <div class="section-card">
+        <div class="card-header">
+          <i class="fas fa-clipboard-list"></i>
+          <h2>Mesures hebdomadaires</h2>
+        </div>
+        <form #suiviForm="ngForm" (submit)="$event.preventDefault(); analyze(suiviForm)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>
+                <i class="fas fa-brain"></i>
+                <span>Concentration</span>
+                <span class="label-range">(0–100)</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="number" 
+                  [(ngModel)]="current.concentration" 
+                  name="conc" 
+                  min="0" 
+                  max="100" 
+                  required
+                  placeholder="Ex: 60"
+                  (blur)="validateConcentration()"
+                  (input)="concentrationTouched && validateConcentration()"
+                  [class.ng-invalid]="concentrationTouched && concentrationError"
+                  [class.ng-valid]="concentrationTouched && !concentrationError && current.concentration !== null"
+                  #concInput="ngModel" />
+                <div class="input-icon">
+                  <i class="fas fa-percentage"></i>
+                </div>
+                <div class="validation-status-icon" *ngIf="concentrationTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!concentrationError && current.concentration !== null"></i>
+                  <i class="fas fa-times-circle error" *ngIf="concentrationError"></i>
+                </div>
+              </div>
+              <div class="progress-indicator">
+                <div class="progress-bar" [style.width.%]="current.concentration || 0"></div>
+              </div>
+              <div class="validation-message error" *ngIf="concentrationTouched && concentrationError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ concentrationError }}</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i class="fas fa-comments"></i>
+                <span>Langage</span>
+                <span class="label-range">(0–100)</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="number" 
+                  [(ngModel)]="current.langage" 
+                  name="lang" 
+                  min="0" 
+                  max="100" 
+                  required
+                  placeholder="Ex: 50"
+                  (blur)="validateLangage()"
+                  (input)="langageTouched && validateLangage()"
+                  [class.ng-invalid]="langageTouched && langageError"
+                  [class.ng-valid]="langageTouched && !langageError && current.langage !== null"
+                  #langInput="ngModel" />
+                <div class="input-icon">
+                  <i class="fas fa-percentage"></i>
+                </div>
+                <div class="validation-status-icon" *ngIf="langageTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!langageError && current.langage !== null"></i>
+                  <i class="fas fa-times-circle error" *ngIf="langageError"></i>
+                </div>
+              </div>
+              <div class="progress-indicator">
+                <div class="progress-bar" [style.width.%]="current.langage || 0"></div>
+              </div>
+              <div class="validation-message error" *ngIf="langageTouched && langageError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ langageError }}</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i class="fas fa-heart"></i>
+                <span>Gestion de l'anxiété</span>
+                <span class="label-range">(0–100)</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="number" 
+                  [(ngModel)]="current.anxiete" 
+                  name="anx" 
+                  min="0" 
+                  max="100" 
+                  required
+                  placeholder="Ex: 40"
+                  (blur)="validateAnxiete()"
+                  (input)="anxieteTouched && validateAnxiete()"
+                  [class.ng-invalid]="anxieteTouched && anxieteError"
+                  [class.ng-valid]="anxieteTouched && !anxieteError && current.anxiete !== null"
+                  #anxInput="ngModel" />
+                <div class="input-icon">
+                  <i class="fas fa-percentage"></i>
+                </div>
+                <div class="validation-status-icon" *ngIf="anxieteTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!anxieteError && current.anxiete !== null"></i>
+                  <i class="fas fa-times-circle error" *ngIf="anxieteError"></i>
+                </div>
+              </div>
+              <div class="progress-indicator">
+                <div class="progress-bar" [style.width.%]="current.anxiete || 0"></div>
+              </div>
+              <div class="validation-message error" *ngIf="anxieteTouched && anxieteError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ anxieteError }}</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i class="fas fa-user-check"></i>
+                <span>Autonomie</span>
+                <span class="label-range">(0–100)</span>
+              </label>
+              <div class="input-wrapper">
+                <input 
+                  type="number" 
+                  [(ngModel)]="current.autonomie" 
+                  name="auto" 
+                  min="0" 
+                  max="100" 
+                  required
+                  placeholder="Ex: 55"
+                  (blur)="validateAutonomie()"
+                  (input)="autonomieTouched && validateAutonomie()"
+                  [class.ng-invalid]="autonomieTouched && autonomieError"
+                  [class.ng-valid]="autonomieTouched && !autonomieError && current.autonomie !== null"
+                  #autoInput="ngModel" />
+                <div class="input-icon">
+                  <i class="fas fa-percentage"></i>
+                </div>
+                <div class="validation-status-icon" *ngIf="autonomieTouched">
+                  <i class="fas fa-check-circle success" *ngIf="!autonomieError && current.autonomie !== null"></i>
+                  <i class="fas fa-times-circle error" *ngIf="autonomieError"></i>
+                </div>
+              </div>
+              <div class="progress-indicator">
+                <div class="progress-bar" [style.width.%]="current.autonomie || 0"></div>
+              </div>
+              <div class="validation-message error" *ngIf="autonomieTouched && autonomieError">
+                <i class="fas fa-exclamation-circle validation-icon"></i>
+                <span>{{ autonomieError }}</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i class="fas fa-running"></i>
+                <span>Hyperactivité</span>
+              </label>
+              <select [(ngModel)]="current.hyperactivite" name="hyper" required>
+                <option value="">Sélectionnez un niveau</option>
+                <option value="faible">Faible</option>
+                <option value="moyenne">Moyenne</option>
+                <option value="élevée">Élevée</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+              [disabled]="!isFormValid(suiviForm)">
+              <i class="fas fa-search"></i>
+              <span>Analyser</span>
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="print()" [disabled]="!report">
+              <i class="fas fa-print"></i>
+              <span>Imprimer le rapport</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section results" *ngIf="report">
+      <div class="section-header-inline">
+        <h2>
+          <i class="fas fa-chart-bar"></i>
+          Résultats de l'analyse
+        </h2>
+        <p class="results-info">Analyse complète des progrès et recommandations personnalisées</p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card card-primary">
+          <div class="card-icon-wrapper">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h3>Commentaire IA</h3>
+          <p class="metric-content">{{ improvementText }}</p>
+        </div>
+
+        <div class="metric-card card-warning" *ngIf="weaknesses.length > 0">
+          <div class="card-icon-wrapper">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <h3>Points faibles détectés</h3>
+          <ul class="weakness-list">
+            <li *ngFor="let w of weaknesses">
+              <i class="fas fa-circle"></i>
+              <span>{{ w }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="metric-card card-success" *ngIf="weaknesses.length === 0">
+          <div class="card-icon-wrapper">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Points faibles détectés</h3>
+          <p class="metric-content">Aucun point faible détecté. Excellent travail !</p>
+        </div>
+
+        <div class="metric-card card-info recommendations-card">
+          <div class="card-icon-wrapper">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h3>Recommandations</h3>
+          <ol class="recommendations-list">
+            <li *ngFor="let r of recommendations; let i = index">
+              <div class="recommendation-item">
+                <div class="recommendation-number">{{ i + 1 }}</div>
+                <div class="recommendation-content">
+                  <strong>{{ r.title }}</strong>
+                  <p>{{ r.detail }}</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-card">
+          <div class="report-header">
+            <div class="report-header-content">
+              <i class="fas fa-file-alt"></i>
+              <h3>Rapport AVS</h3>
+            </div>
+            <button class="btn-icon" (click)="print()" title="Imprimer">
+              <i class="fas fa-print"></i>
+            </button>
+          </div>
+          <div class="report-content">
+            <pre>{{ report }}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+

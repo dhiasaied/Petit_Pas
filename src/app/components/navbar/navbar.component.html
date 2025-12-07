@@ -1,0 +1,36 @@
+<nav class="navbar">
+    <div class="container">
+        <a routerLink="/" class="logo">
+            <img src="assets/images/logo.png" alt="Petit Pas" class="logo-image">
+        </a>
+        <ul class="nav-links" [class.mobile-open]="mobileMenuOpen">
+            <li>
+                <a routerLink="/home" routerLinkActive="active">Accueil</a>
+            </li>
+            <li>
+                <a routerLink="/parents" routerLinkActive="active">Parents</a>
+            </li>
+            <li>
+                <a routerLink="/enfants" routerLinkActive="active">Enfants</a>
+            </li>
+            <li>
+                <a routerLink="/avs" routerLinkActive="active">AVS/Conseillers</a>
+            </li>
+            <li>
+                <a routerLink="/ressources" routerLinkActive="active">Ressources</a>
+            </li>
+            <li>
+                <a routerLink="/planning" routerLinkActive="active">Planning</a>
+            </li>
+            <li>
+                <a routerLink="/suivi" routerLinkActive="active">Suivi</a>
+            </li>
+        </ul>
+        <div class="auth-buttons">
+            <a routerLink="/login" class="btn btn-primary">Connexion</a>
+        </div>
+        <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+            <span>Menu</span>
+        </button>
+    </div>
+</nav>

@@ -1,0 +1,310 @@
+<div class="kids-container">
+    <header class="section-header">
+        <h1>L'Espace des Enfants <i class="fas fa-balloon"></i></h1>
+        <p>Choisis ton activité !</p>
+    </header>
+
+    <div class="container">
+        <!-- Main Menu -->
+        <div class="main-menu" *ngIf="activeActivity === 'menu'">
+            <div class="activities-grid">
+            <div class="activity-card" (click)="selectActivity('sound-game')">
+                <div class="icon"><i class="fas fa-music"></i></div>
+                <h3>Écoute et Trouve</h3>
+            </div>
+            <div class="activity-card" (click)="selectActivity('memory-game')">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <h3>Mémoire</h3>
+            </div>
+            <div class="activity-card" (click)="selectActivity('meals')">
+                <div class="icon"><i class="fas fa-utensils"></i></div>
+                <h3>Mes Repas</h3>
+            </div>
+            <div class="activity-card" (click)="selectActivity('tracker')">
+                <div class="icon"><i class="fas fa-trophy"></i></div>
+                <h3>Mes Progrès</h3>
+            </div>
+        </div>
+        </div>
+
+        <!-- Back Button -->
+        <button class="back-btn" *ngIf="activeActivity !== 'menu'" (click)="selectActivity('menu')">
+            <i class="fas fa-arrow-left"></i> Retour au menu
+        </button>
+
+        <!-- Écoute et Trouve Game -->
+        <div class="game-container ecoute-trouve" *ngIf="activeActivity === 'sound-game'">
+        <div class="game-header">
+            <h2><i class="fas fa-music"></i> Écoute et Trouve <i class="fas fa-music"></i></h2>
+            <p class="game-instruction">Clique sur le bouton pour écouter le son, puis choisis l'image correspondante !</p>
+        </div>
+
+        <div class="sound-game-wrapper">
+            <!-- Bouton Écouter le son -->
+            <div class="sound-control-section">
+                <button 
+                    class="play-sound-btn" 
+                    [class.playing]="isPlaying"
+                    [class.disabled]="!currentSoundItem"
+                    (click)="playSound()"
+                    [disabled]="!currentSoundItem">
+                    <i class="fas fa-play play-icon" *ngIf="!isPlaying"></i>
+                    <i class="fas fa-pause play-icon playing-animation" *ngIf="isPlaying"></i>
+                    <span class="btn-text">{{ isPlaying ? 'En cours de lecture...' : 'Écouter le son' }}</span>
+                </button>
+                
+                <div class="sound-indicator" *ngIf="isPlaying">
+                    <div class="sound-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options d'images -->
+            <div class="images-grid" [class.can-select]="canSelectAnswer" [class.disabled]="!canSelectAnswer">
+                <div 
+                    *ngFor="let item of imageOptions; let i = index"
+                    class="image-option"
+                    [class.selected]="selectedAnswer?.id === item.id"
+                    [class.correct]="showFeedback && feedbackType === 'success' && item.id === currentSoundItem?.id"
+                    [class.incorrect]="showFeedback && feedbackType === 'error' && selectedAnswer?.id === item.id"
+                    [style.animation-delay]="(i * 0.1) + 's'"
+                    (click)="selectAnswer(item)"
+                    [style.border-color]="item.color">
+                    <div class="image-wrapper">
+                        <img 
+                            [src]="item.imageUrl" 
+                            [alt]="item.name"
+                            (error)="handleImageError($event)"
+                            class="option-image">
+                        <div class="icon-fallback" style="display: none;">
+                            <i class="fas" [ngClass]="getIconForItem(item.name)"></i>
+                        </div>
+                        <div class="image-overlay">
+                            <span class="item-name">{{ item.name }}</span>
+                        </div>
+                    </div>
+                    <div class="selection-indicator" *ngIf="selectedAnswer?.id === item.id">
+                        <i class="fas fa-check" *ngIf="feedbackType === 'success'"></i>
+                        <i class="fas fa-times" *ngIf="feedbackType === 'error'"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback visuel -->
+            <div 
+                class="feedback-container"
+                [class.show]="showFeedback"
+                [class.success]="feedbackType === 'success'"
+                [class.error]="feedbackType === 'error'">
+                <div class="feedback-content">
+                    <div class="feedback-icon">
+                        <i class="fas fa-star" *ngIf="feedbackType === 'success'"></i>
+                        <i class="fas fa-fist-raised" *ngIf="feedbackType === 'error'"></i>
+                    </div>
+                    <p class="feedback-message">{{ feedbackMessage }}</p>
+                </div>
+            </div>
+
+            <!-- Statistiques rapides -->
+            <div class="quick-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Bonnes réponses:</span>
+                    <span class="stat-value">{{ gameProgress.correctAnswers }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Série actuelle:</span>
+                    <span class="stat-value streak">{{ gameProgress.currentStreak }}</span>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Memory Game -->
+        <div class="game-container ecoute-trouve" *ngIf="activeActivity === 'memory-game'">
+        <div class="game-header">
+            <h2><i class="fas fa-brain"></i> Jeu de Mémoire <i class="fas fa-brain"></i></h2>
+            <p class="game-instruction">Retourne les cartes pour trouver les paires correspondantes !</p>
+        </div>
+        
+        <!-- Difficulty Selection -->
+        <div class="difficulty-selector" *ngIf="!gameInProgress || matchedPairs === totalPairs">
+            <h3>Choisis la difficulté :</h3>
+            <div class="difficulty-buttons">
+                <button 
+                    class="difficulty-btn" 
+                    [class.active]="difficulty === 'easy'"
+                    (click)="selectDifficulty('easy')">
+                    <i class="fas fa-smile"></i> Facile (4 paires)
+                </button>
+                <button 
+                    class="difficulty-btn" 
+                    [class.active]="difficulty === 'medium'"
+                    (click)="selectDifficulty('medium')">
+                    <i class="fas fa-meh"></i> Moyen (6 paires)
+                </button>
+                <button 
+                    class="difficulty-btn" 
+                    [class.active]="difficulty === 'hard'"
+                    (click)="selectDifficulty('hard')">
+                    <i class="fas fa-fire"></i> Difficile (8 paires)
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Stats -->
+        <div class="game-stats" *ngIf="gameInProgress">
+            <div class="stat-box">
+                <span class="stat-label">Score:</span>
+                <span class="stat-value">{{ score }}</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Tentatives:</span>
+                <span class="stat-value">{{ attempts }}</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Paires trouvées:</span>
+                <span class="stat-value">{{ matchedPairs }}/{{ totalPairs }}</span>
+            </div>
+            <div class="stat-box" *ngIf="getBestScore() > 0">
+                <span class="stat-label">Meilleur score:</span>
+                <span class="stat-value best-score">{{ getBestScore() }}</span>
+            </div>
+        </div>
+
+        <!-- Memory Grid -->
+        <div class="memory-grid" [ngClass]="'difficulty-' + difficulty">
+            <div *ngFor="let card of cards" class="memory-card" [class.flipped]="card.flipped || card.matched"
+                (click)="flipCard(card)">
+                <div class="card-front"><i class="fas" [ngClass]="card.content"></i></div>
+                <div class="card-back"><i class="fas fa-question"></i></div>
+            </div>
+        </div>
+        
+        <div class="win-message" *ngIf="matchedPairs === totalPairs && totalPairs > 0">
+            <div class="win-content">
+                <h3>Bravo ! Tu as tout trouvé ! <i class="fas fa-star"></i></h3>
+                <div class="final-score">
+                    <p>Score final: <strong>{{ score }}</strong></p>
+                    <p>Tentatives: <strong>{{ attempts }}</strong></p>
+                </div>
+                <button class="btn btn-primary" (click)="selectDifficulty(difficulty)">Rejouer</button>
+            </div>
+        </div>
+        </div>
+
+        <!-- Meals -->
+        <div class="game-container meals-container ecoute-trouve" *ngIf="activeActivity === 'meals'">
+        <div class="game-header">
+            <h2><i class="fas fa-utensils"></i> Mes Repas de la Semaine <i class="fas fa-utensils"></i></h2>
+            <p class="game-instruction">Clique sur un jour pour voir tes repas de la semaine !</p>
+        </div>
+        <div class="weekly-meals-grid">
+            <div 
+                class="day-meal-card" 
+                *ngFor="let dayMeal of weeklyMeals"
+                (click)="openMealModal(dayMeal)">
+                <div class="day-header">
+                    <h3>{{ dayMeal.dayName }}</h3>
+                    <span class="date">{{ dayMeal.dateStr }}</span>
+                </div>
+                <div class="meal-preview">
+                    <div class="meal-icon-small">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <p>Voir les repas</p>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="game-container tracker-container ecoute-trouve" *ngIf="activeActivity === 'tracker'">
+        <div class="game-header">
+            <h2><i class="fas fa-trophy"></i> Mes Trophées et Progrès <i class="fas fa-trophy"></i></h2>
+            <p class="game-instruction">Découvre tes statistiques et tes progrès dans les différentes activités !</p>
+        </div>
+        
+        <!-- Écoute et Trouve - Statistiques détaillées -->
+        <div class="detailed-tracker">
+            <h3 class="tracker-title"><i class="fas fa-chart-bar"></i> Écoute et Trouve</h3>
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span class="progress-label">Progression globale</span>
+                    <span class="progress-percentage">{{ getAccuracy() }}%</span>
+                </div>
+                <div class="progress-bar-large">
+                    <div class="fill-large" [style.width.%]="getAccuracy()"></div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ gameProgress.correctAnswers }}</div>
+                            <div class="stat-label-small">Bonnes réponses</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ gameProgress.incorrectAnswers }}</div>
+                            <div class="stat-label-small">Réponses incorrectes</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ gameProgress.totalQuestions }}</div>
+                            <div class="stat-label-small">Total de questions</div>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ gameProgress.currentStreak }}</div>
+                            <div class="stat-label-small">Série actuelle</div>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">{{ gameProgress.bestStreak }}</div>
+                            <div class="stat-label-small">Meilleure série</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="last-played" *ngIf="gameProgress.lastPlayed">
+                    <span>Dernière partie: {{ gameProgress.lastPlayed | date:'dd/MM/yyyy à HH:mm' }}</span>
+                </div>
+                
+                <button class="reset-btn" (click)="resetProgress()">
+                    <i class="fas fa-rotate"></i> Réinitialiser les statistiques
+                </button>
+            </div>
+        </div>
+
+        <!-- Autres jeux -->
+        <div class="tracker-list">
+            <div class="tracker-item">
+                <div class="info">
+                    <h3>Mémoire</h3>
+                    <div class="progress-bar">
+                        <div class="fill" style="width: 40%"></div>
+                    </div>
+                </div>
+                <span class="score">40%</span>
+            </div>
+            <div class="tracker-item">
+                <div class="info">
+                    <h3>Émotions</h3>
+                    <div class="progress-bar">
+                        <div class="fill" style="width: 90%"></div>
+                    </div>
+                </div>
+                <span class="score">90%</span>
+            </div>
+        </div>
+    </div>
+</div>

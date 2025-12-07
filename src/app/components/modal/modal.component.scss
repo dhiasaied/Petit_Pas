@@ -1,0 +1,614 @@
+.modal-overlay {
+  --bg-color: rgba(10, 25, 30, 0.45);
+  --card-bg: #fbfdff;
+  --muted: #6b6f76;
+  --primary: #4aa3ff;
+  --accent: #ffdca8;
+
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 260ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-container {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  max-width: 640px;
+  width: 92%;
+  max-height: 86vh;
+  overflow-y: auto;
+  position: relative;
+  padding-bottom: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  animation: slideUp 300ms cubic-bezier(.2,.9,.3,1);
+  border: 1px solid rgba(229, 231, 235, 0.3);
+
+  // Wider modal for CV content
+  &:has(.cv-modal-content) {
+    max-width: 700px;
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 8px;
+  line-height: 1;
+}
+
+.modal-header {
+  padding: 24px 28px 16px;
+  text-align: center;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+
+  h2 {
+    margin: 8px 0 0;
+    font-size: 24px;
+    color: #111827;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+.modal-icon { 
+  font-size: 40px; 
+  margin-bottom: 4px; 
+  color: #4b5563;
+}
+
+.modal-illustration { display:flex; justify-content:center; padding: 12px 18px 0; }
+.modal-illustration img { max-width: 240px; width: 60%; border-radius: 12px; }
+.svg-wrap { max-width: 260px; width: 70%; }
+
+.modal-body { padding: 18px 28px; color: var(--muted); }
+.modal-body p { margin: 0; line-height: 1.6; font-size: 16px; }
+
+// Adjust padding for CV modal content
+.modal-body:has(.cv-modal-content) {
+  padding: 24px 28px;
+}
+.simple-message { font-size: 18px; color: #234; font-weight: 500; }
+.full-message { font-size: 15px; color: #465; }
+.detail-toggle { display:flex; gap:8px; margin-top:12px; }
+.btn.small { padding: 8px 12px; font-size: 14px; border-radius: 8px; }
+
+.modal-footer {
+  padding: 14px 20px 18px;
+  border-top: 1px solid rgba(200,200,200,0.12);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn { padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; }
+.btn.btn-primary { background: var(--primary); color: white; }
+.btn.btn-primary:hover { filter: brightness(.95); }
+.btn.btn-secondary { background: #f3f6f8; color: #21333a; }
+.btn.btn-danger { background: #ff7b6b; color: white; }
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay, .modal-container { animation: none !important; }
+}
+
+@media (max-width: 600px) {
+  .modal-container { 
+    width: 96%; 
+    margin: 8px;
+    
+    &:has(.cv-modal-content) {
+      max-width: 96%;
+    }
+  }
+  .modal-body { padding-left: 16px; padding-right: 16px; }
+  .modal-header { padding-left: 16px; padding-right: 16px; }
+}
+
+// Meal Modal Content Styles (for autistic children - clean, simple, non-gradient)
+.meal-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem 0;
+
+  .meal-item {
+    background: #ffffff;
+    border: 3px solid #4ecdc4;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    h3 {
+      margin: 0;
+      color: #006064;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border-bottom: 2px solid #e0f7fa;
+      padding-bottom: 0.5rem;
+      width: 100%;
+    }
+
+    .meal-image-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      position: relative;
+
+      img {
+        width: 100%;
+        max-width: 250px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 3px solid #e0f7fa;
+        box-shadow: 0 2px 8px rgba(78, 205, 196, 0.2);
+        display: block;
+        margin: 0 auto;
+      }
+
+      .meal-fallback {
+        width: 100%;
+        max-width: 250px;
+        height: 200px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #f0f9ff;
+        border-radius: 8px;
+        border: 3px solid #e0f7fa;
+        margin: 0 auto;
+
+        i {
+          font-size: 4rem;
+          color: #4ecdc4;
+        }
+      }
+    }
+
+    p {
+      margin: 0;
+      color: #006064;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding-top: 0.5rem;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .meal-modal-content {
+    gap: 1rem;
+
+    .meal-item {
+      padding: 1rem;
+
+      h3 {
+        font-size: 1.1rem;
+      }
+
+      .meal-image-wrapper {
+        min-height: 150px;
+
+        img {
+          max-width: 180px;
+          height: 150px;
+        }
+
+        .meal-fallback {
+          max-width: 180px;
+          height: 150px;
+
+          i {
+            font-size: 3rem;
+          }
+        }
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// CV Modal Content Styles (Simple, clean, visually appealing, no gradients)
+.cv-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1rem 0;
+  color: #1e293b;
+
+  .cv-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+
+    .cv-image-wrapper {
+      width: 280px;
+      height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: none;
+      background-color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .cv-image-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f3f4f6;
+        font-size: 5rem;
+        font-weight: 700;
+        color: #4b5563;
+      }
+    }
+
+    .cv-header-info {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+
+      .cv-name {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .cv-specialty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        color: #059669;
+        font-size: 1.125rem;
+        font-weight: 600;
+
+        i {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  .cv-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+
+    .cv-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background-color: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #059669;
+        box-shadow: 0 2px 8px rgba(5, 150, 105, 0.1);
+      }
+
+      .cv-detail-icon {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f0fdf4;
+        border-radius: 10px;
+        color: #059669;
+        font-size: 1.125rem;
+        border: none;
+      }
+
+      .cv-detail-content {
+        flex: 1;
+        min-width: 0;
+
+        .cv-detail-label {
+          font-size: 0.875rem;
+          color: #6b7280;
+          font-weight: 500;
+          margin-bottom: 0.375rem;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
+        .cv-detail-value {
+          font-size: 1.125rem;
+          color: #111827;
+          font-weight: 600;
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+
+  .cv-description {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+
+    h4 {
+      margin: 0 0 1rem 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: #059669;
+        font-size: 1rem;
+      }
+    }
+
+    p {
+      margin: 0;
+      color: #4b5563;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+  }
+
+  .cv-rating {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+
+    h4 {
+      margin: 0 0 1rem 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: #059669;
+        font-size: 1rem;
+      }
+    }
+
+    .cv-rating-stars {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      i {
+        color: #fbbf24;
+        font-size: 1.5rem;
+      }
+
+      .cv-rating-value {
+        margin-left: 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #111827;
+      }
+    }
+  }
+
+  .cv-social {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+
+    h4 {
+      margin: 0 0 1rem 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: #059669;
+        font-size: 1rem;
+      }
+    }
+
+    .cv-social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: 1px solid #e5e7eb;
+        background-color: #ffffff;
+
+        i {
+          font-size: 1.25rem;
+        }
+
+        &.linkedin {
+          color: #0077b5;
+
+          &:hover {
+            background-color: #0077b5;
+            color: #ffffff;
+            border-color: #0077b5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 119, 181, 0.3);
+          }
+        }
+
+        &.facebook {
+          color: #1877f2;
+
+          &:hover {
+            background-color: #1877f2;
+            color: #ffffff;
+            border-color: #1877f2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+          }
+        }
+
+        &.twitter {
+          color: #1da1f2;
+
+          &:hover {
+            background-color: #1da1f2;
+            color: #ffffff;
+            border-color: #1da1f2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 161, 242, 0.3);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive design for CV modal
+@media (max-width: 600px) {
+  .cv-modal-content {
+    gap: 1.5rem;
+    padding: 0.5rem 0;
+
+    .cv-header {
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+
+      .cv-image-wrapper {
+        width: 220px;
+        height: 220px;
+      }
+
+      .cv-header-info {
+        .cv-name {
+          font-size: 1.75rem;
+        }
+
+        .cv-specialty {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .cv-details {
+      gap: 1.25rem;
+
+      .cv-detail-item {
+        padding: 1rem;
+
+        .cv-detail-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 1rem;
+        }
+
+        .cv-detail-content {
+          .cv-detail-label {
+            font-size: 0.8125rem;
+          }
+
+          .cv-detail-value {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+
+    .cv-description,
+    .cv-rating,
+    .cv-social {
+      padding: 1.25rem;
+    }
+
+    .cv-rating {
+      .cv-rating-stars {
+        i {
+          font-size: 1.25rem;
+        }
+
+        .cv-rating-value {
+          font-size: 1.125rem;
+        }
+      }
+    }
+  }
+}
+

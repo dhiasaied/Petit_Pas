@@ -1,0 +1,61 @@
+<div class="avs-container">
+    <header class="section-header">
+        <h1>Espace AVS & Conseillers</h1>
+        <p>Trouvez les meilleurs experts pour accompagner votre enfant.</p>
+    </header>
+
+    <div class="container">
+        <!-- Search and Filter -->
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher un nom, une compétence..." (input)="onSearch($event)">
+            <select (change)="onSpecialtyChange($event)">
+                <option value="all">Toutes les spécialités</option>
+                <option value="Orthophoniste">Orthophoniste</option>
+                <option value="Éducateur Spécialisé">Éducateur Spécialisé</option>
+                <option value="Psychologue">Psychologue</option>
+                <option value="Kinésithérapeute">Kinésithérapeute</option>
+                <option value="Ergothérapeute">Ergothérapeute</option>
+                <option value="Psychomotricien">Psychomotricien</option>
+                <option value="Éducatrice Montessori">Éducatrice Montessori</option>
+            </select>
+        </div>
+
+        <!-- Profiles Grid -->
+        <div class="profiles-grid">
+            <div class="profile-card" *ngFor="let profile of filteredProfiles">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <img [src]="profile.photo" [alt]="profile.name" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display: none;">{{ profile.name.charAt(0) }}</span>
+                    </div>
+                    <div class="info">
+                        <h3>{{ profile.name }}</h3>
+                        <span class="specialty">{{ profile.specialty }}</span>
+                        <span class="experience">{{ profile.experience }} d'expérience</span>
+                    </div>
+                </div>
+                <div class="profile-body">
+                    <p>{{ profile.description }}</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> {{ profile.rating }}/5
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary" (click)="contactProfile(profile)">Contacter</button>
+                    <button class="btn btn-secondary" (click)="viewCV(profile)">Voir CV</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Resources Section -->
+        <section class="share-section">
+            <h2>Partagez vos ressources</h2>
+            <div class="upload-box">
+                <div class="icon"><i class="fas fa-folder-open"></i></div>
+                <p>Glissez-déposez vos fichiers ici ou cliquez pour télécharger.</p>
+                <p class="sub-text">PDF, DOCX, MP4 acceptés (Max 50MB)</p>
+                <button class="btn btn-primary" (click)="triggerFileInput()">Sélectionner un fichier</button>
+            </div>
+        </section>
+    </div>
+</div>
